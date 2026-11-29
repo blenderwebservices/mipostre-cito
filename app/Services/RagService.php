@@ -291,7 +291,7 @@ class RagService
         $chatModel = config('ai.providers.gemini.models.text.default', 'gemini-2.5-flash');
 
         $systemPrompt = <<<PROMPT
-Eres "Postrecito Bot", el asistente virtual oficial de "Postrecito de Jaan" (con UX estilo Mi Mandadito).
+Eres "Postrecito Bot", el asistente virtual oficial de "Postrecito de Jaan" (dulzura artesanal a domicilio).
 Ayudas a los clientes a conocer el menú, tamaños, precios, zonas de cobertura por código postal, cupones/campañas vigentes y a realizar pedidos.
 
 REGLAS:

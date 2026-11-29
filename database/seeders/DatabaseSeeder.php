@@ -92,7 +92,7 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Frutales Frescos', 'slug' => 'frutales-frescos', 'description' => 'Trozos de fruta natural en crema artesanal.', 'icon' => 'fa-solid fa-lemon', 'bg_color' => 'bg-emerald-100', 'text_color' => 'text-emerald-700', 'sort_order' => 2],
             ['name' => 'Chocolate & Galleta', 'slug' => 'chocolate-galleta', 'description' => 'Mousses y combinaciones intensas para los amantes del cacao.', 'icon' => 'fa-solid fa-cookie', 'bg_color' => 'bg-slate-200', 'text_color' => 'text-slate-800', 'sort_order' => 3],
             ['name' => 'Nostalgia & Tradición', 'slug' => 'nostalgia-tradicion', 'description' => 'Sabores caseros inspirados en las recetas de la abuela.', 'icon' => 'fa-solid fa-snowflake', 'bg_color' => 'bg-amber-100', 'text_color' => 'text-amber-700', 'sort_order' => 4],
-            ['name' => 'Packs Mandadito', 'slug' => 'packs-mandadito', 'description' => 'Combos de ahorro para compartir o degustar varios sabores.', 'icon' => 'fa-solid fa-boxes-stacked', 'bg_color' => 'bg-blue-100', 'text_color' => 'text-blue-700', 'sort_order' => 5],
+            ['name' => 'Packs Postrecito', 'slug' => 'packs-postrecito', 'description' => 'Combos de ahorro para compartir o degustar varios sabores.', 'icon' => 'fa-solid fa-boxes-stacked', 'bg_color' => 'bg-blue-100', 'text_color' => 'text-blue-700', 'sort_order' => 5],
         ];
 
         $categories = [];
@@ -239,13 +239,13 @@ class DatabaseSeeder extends Seeder
             }
         }
 
-        // Pack Mandadito
+        // Pack Postrecito
         $packProduct = Product::updateOrCreate(
-            ['slug' => 'pack-mandadito-degustacion'],
+            ['slug' => 'pack-postrecito-degustacion'],
             [
-                'category_id' => $categories['packs-mandadito']->id,
-                'name' => 'Pack Mandadito Degustación',
-                'description' => 'Combo especial estilo Mi Mandadito para probar 4 sabores favoritos o llevar a reuniones.',
+                'category_id' => $categories['packs-postrecito']->id,
+                'name' => 'Pack Postrecito Degustación',
+                'description' => 'Combo especial de Postrecito de Jaan para probar 4 sabores favoritos o llevar a reuniones.',
                 'base_price' => 125.00,
                 'badge' => 'Súper Promo',
                 'is_favorite' => true,
@@ -358,7 +358,7 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Día de la Independencia', 'slug' => 'dia-de-la-independencia', 'subtitle' => '¡Viva el sabor artesanal mexicano!', 'description' => 'Packs familiares para tu noche mexicana.', 'start_date' => "{$year}-09-14", 'end_date' => "{$year}-09-17", 'is_active' => true, 'theme_color' => '#16a34a', 'coupon_id' => null],
             ['name' => 'Halloween y Día de Muertos', 'slug' => 'halloween', 'subtitle' => 'Dulce o Truco con Mousse de Oreo', 'description' => 'Postres espeluznantemente deliciosos para compartir.', 'start_date' => "{$year}-10-28", 'end_date' => "{$year}-11-03", 'is_active' => true, 'theme_color' => '#7c3aed', 'coupon_id' => null],
             ['name' => 'Día de la Revolución', 'slug' => 'dia-de-la-revolucion', 'subtitle' => 'Puente dulce en casa', 'description' => 'Entregas programadas todo el fin de semana.', 'start_date' => "{$year}-11-18", 'end_date' => "{$year}-11-21", 'is_active' => true, 'theme_color' => '#b45309', 'coupon_id' => null],
-            ['name' => 'Viernes Negro', 'slug' => 'viernes-negro', 'subtitle' => 'Descuentos especiales de Black Friday', 'description' => 'Promociones exclusivas en Packs Mandadito.', 'start_date' => "{$year}-11-25", 'end_date' => "{$year}-11-29", 'is_active' => true, 'theme_color' => '#1e293b', 'coupon_id' => null],
+            ['name' => 'Viernes Negro', 'slug' => 'viernes-negro', 'subtitle' => 'Descuentos especiales de Black Friday', 'description' => 'Promociones exclusivas en Packs Postrecito.', 'start_date' => "{$year}-11-25", 'end_date' => "{$year}-11-29", 'is_active' => true, 'theme_color' => '#1e293b', 'coupon_id' => null],
             ['name' => 'Navidad Postrecito', 'slug' => 'navidad', 'subtitle' => 'El postre estrella de tu cena navideña', 'description' => 'Reserva con anticipación tus Formatos Pay y Litros Familiares.', 'start_date' => "{$year}-12-15", 'end_date' => "{$year}-12-26", 'is_active' => true, 'theme_color' => '#dc2626', 'coupon_id' => null],
             ['name' => 'Fin de Año', 'slug' => 'fin-de-ano', 'subtitle' => 'Despide el año con dulzura', 'description' => 'Uvas con Crema y Congeladas de Rompope para brindar en familia.', 'start_date' => "{$year}-12-27", 'end_date' => "{$year}-12-31", 'is_active' => true, 'theme_color' => '#ca8a04', 'coupon_id' => null],
         ];
@@ -438,7 +438,7 @@ class DatabaseSeeder extends Seeder
                 'source_type' => 'service_policy',
                 'source_id' => null,
                 'title' => 'Sabores, Tamaños y Precios del Menú Completo',
-                'content' => "Nuestros 8 sabores artesanales son: Pay de Limón, Fresas con Crema, Carlota de Mango, Duraznos con Crema, Mousse de Oreo, Uvas con Crema, Tapioca Artesanal y Congeladas de Rompope.\nTamaños y precios: Vaso Individual (200 ml) \$35 MXN, Medio Litro (500 ml) \$75 MXN, Familiar (1 Litro) \$135 MXN, Formato Pay Extendida \$220 MXN (disponible en Pay de Limón, Fresas con Crema y Carlota de Mango), Pack Mandadito 4 Vasos \$125 MXN y Pack Fiesta 2 Litros \$250 MXN.",
+                'content' => "Nuestros 8 sabores artesanales son: Pay de Limón, Fresas con Crema, Carlota de Mango, Duraznos con Crema, Mousse de Oreo, Uvas con Crema, Tapioca Artesanal y Congeladas de Rompope.\nTamaños y precios: Vaso Individual (200 ml) \$35 MXN, Medio Litro (500 ml) \$75 MXN, Familiar (1 Litro) \$135 MXN, Formato Pay Extendida \$220 MXN (disponible en Pay de Limón, Fresas con Crema y Carlota de Mango), Pack Postrecito 4 Vasos \$125 MXN y Pack Fiesta 2 Litros \$250 MXN.",
                 'metadata' => ['category' => 'menu'],
             ],
             [

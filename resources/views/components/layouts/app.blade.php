@@ -67,7 +67,7 @@
                 </div>
                 <div class="leading-tight">
                     <span class="font-handwriting text-2xl sm:text-3xl font-bold text-brand-600 block -mb-1">Postrecito de Jaan</span>
-                    <span class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold">Estilo Mi Mandadito</span>
+                    <span class="text-[10px] uppercase tracking-widest text-slate-400 font-semibold">Dulzura artesanal a domicilio</span>
                 </div>
             </a>
 
