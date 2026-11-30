@@ -27,6 +27,7 @@ class PostrecitoAppTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        config()->set('ai.providers.gemini.key', null);
         $this->seed(DatabaseSeeder::class);
     }
 
