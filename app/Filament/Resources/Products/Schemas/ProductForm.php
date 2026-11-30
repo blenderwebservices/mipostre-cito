@@ -30,11 +30,20 @@ class ProductForm
                     ->default(35)
                     ->prefix('$'),
                 FileUpload::make('image_path')
-                    ->image(),
+                    ->label('Imagen del Producto')
+                    ->image()
+                    ->disk('public')
+                    ->directory('products')
+                    ->visibility('public')
+                    ->deletable()
+                    ->openable()
+                    ->downloadable(),
                 TextInput::make('badge'),
                 Toggle::make('is_favorite')
+                    ->default(false)
                     ->required(),
                 Toggle::make('is_active')
+                    ->default(true)
                     ->required(),
             ]);
     }

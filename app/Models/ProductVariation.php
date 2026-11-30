@@ -30,6 +30,29 @@ class ProductVariation extends Model
         ];
     }
 
+    protected static function booted(): void
+    {
+        $syncProduct = function (self $variation): void {
+            $product = $variation->product;
+            if (! $product) {
+                return;
+            }
+
+            $minPrice = $product->variations()
+                ->where('is_active', true)
+                ->min('price');
+
+            if ($minPrice !== null && (float) $product->base_price !== (float) $minPrice) {
+                $product->updateQuietly(['base_price' => $minPrice]);
+            }
+
+            $product->syncRagChunk();
+        };
+
+        static::saved($syncProduct);
+        static::deleted($syncProduct);
+    }
+
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);
@@ -40,4 +63,3 @@ class ProductVariation extends Model
         return $this->hasMany(OrderItem::class);
     }
 }
-

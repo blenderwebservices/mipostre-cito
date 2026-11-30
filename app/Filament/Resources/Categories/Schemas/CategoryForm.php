@@ -21,7 +21,14 @@ class CategoryForm
                 Textarea::make('description')
                     ->columnSpanFull(),
                 FileUpload::make('image_path')
-                    ->image(),
+                    ->label('Imagen de la Categoría')
+                    ->image()
+                    ->disk('public')
+                    ->directory('categories')
+                    ->visibility('public')
+                    ->deletable()
+                    ->openable()
+                    ->downloadable(),
                 TextInput::make('icon')
                     ->required()
                     ->default('fa-solid fa-ice-cream'),
@@ -32,6 +39,7 @@ class CategoryForm
                     ->required()
                     ->default('text-pink-600'),
                 Toggle::make('is_active')
+                    ->default(true)
                     ->required(),
                 TextInput::make('sort_order')
                     ->required()

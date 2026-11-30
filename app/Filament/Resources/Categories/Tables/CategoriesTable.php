@@ -20,7 +20,9 @@ class CategoriesTable
                     ->searchable(),
                 TextColumn::make('slug')
                     ->searchable(),
-                ImageColumn::make('image_path'),
+                ImageColumn::make('image_path')
+                    ->label('Imagen')
+                    ->disk('public'),
                 TextColumn::make('icon')
                     ->searchable(),
                 TextColumn::make('bg_color')

@@ -25,7 +25,9 @@ class ProductsTable
                 TextColumn::make('base_price')
                     ->money()
                     ->sortable(),
-                ImageColumn::make('image_path'),
+                ImageColumn::make('image_path')
+                    ->label('Imagen')
+                    ->disk('public'),
                 TextColumn::make('badge')
                     ->searchable(),
                 IconColumn::make('is_favorite')

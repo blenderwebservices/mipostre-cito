@@ -253,6 +253,69 @@ class PostrecitoAppTest extends TestCase
             ->assertDontSee('[object Object]');
     }
 
+    public function test_uploaded_product_and_category_images_render_on_frontend(): void
+    {
+        $category = \App\Models\Category::first();
+        $category->update(['image_path' => 'categories/test-cat.jpg']);
+
+        $product = Product::where('is_favorite', true)->first();
+        $product->update(['image_path' => 'products/test-prod.jpg']);
+
+        $this->get('/')
+            ->assertStatus(200)
+            ->assertSee('/storage/categories/test-cat.jpg')
+            ->assertSee('/storage/products/test-prod.jpg');
+
+        $this->get('/menu')
+            ->assertStatus(200)
+            ->assertSee('/storage/categories/test-cat.jpg')
+            ->assertSee('/storage/products/test-prod.jpg');
+    }
+
+    public function test_filament_product_edit_shows_record_counter_and_navigation_controls(): void
+    {
+        $admin = User::where('email', 'admin@postrecito.com')->first();
+        $products = Product::orderBy('id')->get();
+        $first = $products->first();
+        $second = $products->skip(1)->first();
+        $total = $products->count();
+
+        $this->actingAs($admin)
+            ->get("/admin/products/{$first->id}/edit")
+            ->assertStatus(200)
+            ->assertSee("1 / {$total}")
+            ->assertSee("/admin/products/{$second->id}/edit")
+            ->assertSee('Guardar cambios')
+            ->assertSee('Deshacer cambios');
+    }
+
+    public function test_updating_product_base_price_and_variation_price_syncs_frontend_and_rag(): void
+    {
+        $product = Product::where('is_favorite', true)->with('variations')->first();
+        $product->update(['base_price' => 42.00]);
+
+        $this->get('/')
+            ->assertStatus(200)
+            ->assertSee('42.00');
+
+        $this->get('/menu')
+            ->assertStatus(200)
+            ->assertSee('42.00');
+
+        $this->assertDatabaseHas('knowledge_chunks', [
+            'source_type' => 'product',
+            'source_id' => $product->id,
+        ]);
+
+        $minVariation = $product->variations()->orderBy('price')->first();
+        $minVariation->update(['price' => 48.00]);
+
+        $this->assertEquals(48.00, (float) $product->fresh()->base_price);
+        $this->get('/')
+            ->assertStatus(200)
+            ->assertSee('48.00');
+    }
+
     public function test_filament_admin_panel_and_v2_resources_are_accessible_only_to_admin(): void
     {
         $customer = User::where('email', 'cliente@ejemplo.com')->first();

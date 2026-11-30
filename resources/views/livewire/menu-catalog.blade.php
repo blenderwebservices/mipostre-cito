@@ -37,7 +37,11 @@
         @foreach($categories as $category)
             <button wire:click="selectCategory({{ $category->id }})"
                 class="whitespace-nowrap inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer {{ $selectedCategoryId === $category->id ? 'bg-brand-600 text-white shadow-sm' : 'bg-white text-slate-700 border border-slate-200 hover:border-brand-300' }}">
-                <i class="{{ $category->icon }} text-xs"></i>
+                @if($category->imageUrl())
+                    <img src="{{ $category->imageUrl() }}" alt="{{ $category->name }}" class="w-5 h-5 rounded-full object-cover">
+                @else
+                    <i class="{{ $category->icon }} text-xs"></i>
+                @endif
                 <span>{{ $category->name }}</span>
             </button>
         @endforeach
@@ -58,8 +62,12 @@
                 @endphp
                 <div class="bg-white rounded-3xl border border-slate-200 shadow-2xs hover:shadow-lg transition-all flex flex-col justify-between overflow-hidden">
                     <div>
-                        <div class="h-36 {{ $product->category?->bg_color ?? 'bg-pink-100' }} flex items-center justify-center relative">
-                            <i class="{{ $product->category?->icon ?? 'fa-solid fa-ice-cream' }} text-5xl {{ $product->category?->text_color ?? 'text-pink-600' }}"></i>
+                        <div class="h-36 {{ $product->category?->bg_color ?? 'bg-pink-100' }} flex items-center justify-center relative overflow-hidden">
+                            @if($product->imageUrl())
+                                <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}" class="w-full h-full object-cover">
+                            @else
+                                <i class="{{ $product->category?->icon ?? 'fa-solid fa-ice-cream' }} text-5xl {{ $product->category?->text_color ?? 'text-pink-600' }}"></i>
+                            @endif
                             @if($product->badge)
                                 <span class="absolute top-3 left-3 bg-white/95 text-brand-600 text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-xs">
                                     {{ $product->badge }}

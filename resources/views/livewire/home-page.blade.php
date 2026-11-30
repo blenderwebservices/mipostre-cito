@@ -31,7 +31,7 @@
                         </div>
                     </div>
 
-                    {{-- 2. Validador de Cobertura (Estilo Mi Mandadito) --}}
+                    {{-- 2. Validador de Cobertura () --}}
                     <div class="lg:col-span-5">
                         <div class="bg-white text-slate-800 rounded-3xl p-6 shadow-2xl">
                             <div class="flex items-center justify-between mb-2">
@@ -113,8 +113,12 @@
             @foreach($categories as $cat)
                 <a href="{{ route('menu') }}" wire:navigate
                     class="bg-white rounded-3xl p-5 border border-slate-200/80 hover:border-brand-300 hover:shadow-md transition-all text-center group">
-                    <div class="w-12 h-12 mx-auto rounded-2xl {{ $cat->bg_color }} {{ $cat->text_color }} flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition-transform">
-                        <i class="{{ $cat->icon }}"></i>
+                    <div class="w-12 h-12 mx-auto rounded-2xl {{ $cat->bg_color }} {{ $cat->text_color }} flex items-center justify-center text-xl mb-3 overflow-hidden group-hover:scale-110 transition-transform">
+                        @if($cat->imageUrl())
+                            <img src="{{ $cat->imageUrl() }}" alt="{{ $cat->name }}" class="w-full h-full object-cover">
+                        @else
+                            <i class="{{ $cat->icon }}"></i>
+                        @endif
                     </div>
                     <h3 class="font-bold text-sm text-slate-900">{{ $cat->name }}</h3>
                     <p class="text-[11px] text-slate-500 mt-1 line-clamp-2">{{ $cat->description }}</p>
@@ -130,8 +134,12 @@
             @foreach($favoriteProducts as $product)
                 <div class="bg-white rounded-3xl border border-slate-200 p-5 flex flex-col justify-between shadow-2xs hover:shadow-lg transition-all">
                     <div>
-                        <div class="h-32 rounded-2xl {{ $product->category?->bg_color ?? 'bg-pink-100' }} flex items-center justify-center mb-4 relative">
-                            <i class="{{ $product->category?->icon ?? 'fa-solid fa-ice-cream' }} text-4xl {{ $product->category?->text_color ?? 'text-pink-600' }}"></i>
+                        <div class="h-32 rounded-2xl {{ $product->category?->bg_color ?? 'bg-pink-100' }} flex items-center justify-center mb-4 relative overflow-hidden">
+                            @if($product->imageUrl())
+                                <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}" class="w-full h-full object-cover">
+                            @else
+                                <i class="{{ $product->category?->icon ?? 'fa-solid fa-ice-cream' }} text-4xl {{ $product->category?->text_color ?? 'text-pink-600' }}"></i>
+                            @endif
                             @if($product->badge)
                                 <span class="absolute top-2.5 right-2.5 bg-white text-brand-600 text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-xs">{{ $product->badge }}</span>
                             @endif
